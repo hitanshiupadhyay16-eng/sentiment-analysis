@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analysis Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>SentimAI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demo">Live Demo</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>AI Sentiment Analysis <span class="gradient-text">Platform</span></h1>
+                <p class="subtitle">Analyze customer reviews, tweets, and feedback using advanced Machine Learning and Natural Language Processing.</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary">Analyze Text <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#analytics" class="btn btn-secondary">Upload Dataset <i class="fa-solid fa-cloud-arrow-up"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="glass-dashboard">
+                    <div class="dashboard-header">
+                        <div class="dots"><span></span><span></span><span></span></div>
+                        <div class="title">Live Analytics</div>
+                    </div>
+                    <div class="dashboard-body">
+                        <div class="mock-chart">
+                            <div class="bar pos" style="height: 80%"></div>
+                            <div class="bar neu" style="height: 30%"></div>
+                            <div class="bar neg" style="height: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Enterprise-Grade Features</h2>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper primary"><i class="fa-solid fa-language"></i></div>
+                    <h3>NLP Processing</h3>
+                    <p>Advanced text cleaning, tokenization, and lemmatization powered by NLTK.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper accent"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>Classification</h3>
+                    <p>High-accuracy Naive Bayes classifier trained on thousands of samples.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper success"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Real-Time Insights</h3>
+                    <p>Get immediate sentiment predictions with confidence scores and analytics.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step glass-card">
+                    <div class="step-number">1</div>
+                    <h3>Input Data</h3>
+                    <p>Type a single text or upload a batch CSV dataset.</p>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-number">2</div>
+                    <h3>NLP Clean</h3>
+                    <p>Our engine removes noise and standardizes the text format.</p>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-number">3</div>
+                    <h3>AI Predicts</h3>
+                    <p>Machine learning models calculate polarity and emotion.</p>
+                </div>
+                <div class="step glass-card">
+                    <div class="step-number">4</div>
+                    <h3>Results View</h3>
+                    <p>Explore dynamic visualizations and rich insights.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Demo Section (Single Text) -->
+        <section id="demo" class="demo-section">
+            <h2 class="section-title">Live Demo: Text Analysis</h2>
+            <div class="demo-container">
+                <div class="input-pane glass-card">
+                    <textarea id="text-input" placeholder="Type or paste customer review, tweet, or feedback here... e.g. 'This product is amazing and works perfectly!'"></textarea>
+                    <div class="input-footer">
+                        <span id="char-count">0 characters</span>
+                        <button id="analyze-btn" class="btn btn-primary">
+                            <span>Analyze</span> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="result-pane glass-card">
+                    <div id="loading-overlay" class="loading-overlay hidden">
+                        <div class="loader"></div>
+                        <p>Processing with AI...</p>
+                    </div>
+                    
+                    <div id="result-content" class="result-content hidden">
+                        <div class="sentiment-header">
+                            <h3 id="sentiment-text">Positive</h3>
+                            <div class="emoji-indicator" id="sentiment-emoji">🤩</div>
+                        </div>
+                        
+                        <div class="confidence-meter">
+                            <div class="meter-labels">
+                                <span>Confidence</span>
+                                <span id="confidence-val">96%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div id="confidence-fill" class="meter-fill pos-bg" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="details-grid">
+                            <div class="detail-box">
+                                <span>Emotion</span>
+                                <strong id="emotion-val">Happy</strong>
+                            </div>
+                            <div class="detail-box">
+                                <span>Subjectivity</span>
+                                <strong id="subjectivity-val">0.75</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="keywords-box">
+                            <span>Extracted Keywords:</span>
+                            <div class="tags" id="keywords-container">
+                                <!-- Tags injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="empty-state" class="empty-state">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <p>Enter text to see AI analysis results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dataset Upload Section -->
+        <section id="analytics" class="upload-section">
+            <h2 class="section-title">Batch Analytics Dashboard</h2>
+            <div class="upload-container glass-card">
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-upload" accept=".csv" hidden>
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        <h3>Upload CSV Dataset</h3>
+                        <p>Drag and drop your file here or <span class="browse-link">browse</span></p>
+                        <p class="small-text">Supported columns: review, comment, tweet, feedback</p>
+                    </div>
+                </div>
+                
+                <div id="upload-loading" class="upload-loading hidden">
+                    <div class="loader"></div>
+                    <p>Analyzing dataset... this may take a moment.</p>
+                </div>
+            </div>
+            
+            <div id="dashboard-results" class="dashboard-results hidden">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <i class="fa-solid fa-file-lines primary-text"></i>
+                        <div class="stat-info">
+                            <span class="stat-val" id="total-val">0</span>
+                            <span class="stat-label">Total Analyzed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <i class="fa-regular fa-face-smile success-text"></i>
+                        <div class="stat-info">
+                            <span class="stat-val" id="total-pos">0</span>
+                            <span class="stat-label">Positive</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <i class="fa-regular fa-face-frown danger-text"></i>
+                        <div class="stat-info">
+                            <span class="stat-val" id="total-neg">0</span>
+                            <span class="stat-label">Negative</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <i class="fa-regular fa-face-meh neutral-text"></i>
+                        <div class="stat-info">
+                            <span class="stat-val" id="total-neu">0</span>
+                            <span class="stat-label">Neutral</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-box glass-card">
+                        <h3>Sentiment Distribution</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-box glass-card">
+                        <h3>Breakdown</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="about" class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fa-solid fa-brain"></i> SentimAI
+            </div>
+            <div class="footer-stack">
+                <span>Powered by:</span>
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Scikit-Learn</span>
+                <span class="tag">NLTK</span>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fa-brands fa-github"></i> Repository</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI Sentiment Analysis Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Flask
+scikit-learn
+nltk
+textblob
+pandas
+numpy
